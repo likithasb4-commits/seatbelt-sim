@@ -140,7 +140,7 @@ export default function App() {
         <ChartPanel label="CONTACT COVERAGE" color="#f0a500" data={s?.history.contact ?? []} threshold={0.66} unit="fraction" value={s?.contact ? s.contact.filter(Boolean).length/3 : 0} />
       </div>
 
-      {/* Logic + decision */}
+     
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "10px" }}>
         <LogicPanel snap={s} />
         <DecisionPanel snap={s} scenario={scenario} />
