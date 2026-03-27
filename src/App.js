@@ -39,10 +39,10 @@ export default function App() {
     const bump  = ter.excitation * (0.5 + 0.5 * Math.sin(S.t * ter.bumpFreq));
     const noise = () => (S.rng() - 0.5) * 2 * ter.noise;
 
-    // IMU (body acceleration)
+    
     const imu = bump + noise() * 0.4;
 
-    // Force signal
+    
     let force;
     if (scenario === "worn") {
       force = scen.baseForce + bump * 0.38 + noise() * 0.5;
@@ -51,13 +51,13 @@ export default function App() {
     }
     force = Math.max(0, Math.min(1, force));
 
-    // Contact strips (add occasional noise)
+    
     const contact = scen.contact.map((c, i) => {
       if (c === 1) return S.rng() > 0.05 ? 1 : 0;
       return S.rng() > 0.97 ? 1 : 0;
     });
 
-    // LOGIC
+  
     const F_mean = (S.history.force.slice(-50).reduce((a,b)=>a+b,0) / Math.max(1, Math.min(50, S.history.force.length)));
     const F_var  = Math.sqrt(S.history.force.slice(-50).reduce((a,b)=>a+(b-F_mean)**2,0) / Math.max(1,49));
     const imu_mean = (S.history.imu.slice(-50).reduce((a,b)=>a+b,0) / Math.max(1, Math.min(50, S.history.imu.length)));
