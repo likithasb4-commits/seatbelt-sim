@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/seatbelt-sim/static/css/main.e6c13ad2.css",
+    "main.js": "/seatbelt-sim/static/js/main.634af696.js",
+    "static/js/453.f7835939.chunk.js": "/seatbelt-sim/static/js/453.f7835939.chunk.js",
+    "index.html": "/seatbelt-sim/index.html",
+    "main.e6c13ad2.css.map": "/seatbelt-sim/static/css/main.e6c13ad2.css.map",
+    "main.634af696.js.map": "/seatbelt-sim/static/js/main.634af696.js.map",
+    "453.f7835939.chunk.js.map": "/seatbelt-sim/static/js/453.f7835939.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.634af696.js"
+  ]
+}
