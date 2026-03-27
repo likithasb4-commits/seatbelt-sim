@@ -73,7 +73,7 @@ export default function App() {
     else              S.debounce = Math.max(0,  S.debounce - 2);
     const decision = S.debounce >= 10;
 
-    // Push history
+   
     const push = (arr, val) => { arr.push(val); if (arr.length > HIST_LEN) arr.shift(); };
     push(S.history.force,    force);
     push(S.history.contact,  contact.filter(Boolean).length / 3);
@@ -103,7 +103,7 @@ export default function App() {
     return () => clearInterval(id);
   }, [running, step]);
 
-  // Reset history on scenario/terrain change
+  
   useEffect(() => {
     stateRef.current = { t: 0, rng: seeded(42 + Object.keys(TERRAINS).indexOf(terrain) * 7 + Object.keys(SCENARIOS).indexOf(scenario)), history: { force: [], contact: [], imu: [], decision: [] }, debounce: 0 };
   }, [terrain, scenario]);
@@ -127,13 +127,13 @@ export default function App() {
         </div>
       </div>
 
-      {/* Controls */}
+      
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "14px" }}>
         <ControlPanel label="TERRAIN" options={TERRAINS} value={terrain} onChange={setTerrain} color="#4a9fd4" />
         <ControlPanel label="BELT SCENARIO" options={SCENARIOS} value={scenario} onChange={setScenario} color="#f0a500" />
       </div>
 
-      {/* Main grid */}
+   
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", marginBottom: "10px" }}>
         <ChartPanel label="RETRACTOR FORCE" color="#4a9fd4" data={s?.history.force ?? []} threshold={0.2} unit="N (norm)" value={s?.force} />
         <ChartPanel label="IMU ACCEL (Z)" color="#a855f7" data={s?.history.imu ?? []} unit="g (norm)" value={s?.imu} />
@@ -146,7 +146,7 @@ export default function App() {
         <DecisionPanel snap={s} scenario={scenario} />
       </div>
 
-      {/* Contact strip + stats */}
+      
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
         <StripPanel snap={s} />
         <StatsPanel snap={s} terrain={terrain} scenario={scenario} />
@@ -195,15 +195,15 @@ function ChartPanel({ label, color, data, threshold, unit, value }) {
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "68px", display: "block" }}>
         <rect width={W} height={H} fill="#060a12" rx="2" />
-        {/* Grid */}
+       
         {[0.25,0.5,0.75].map(g => (
           <line key={g} x1={0} y1={H-g*H} x2={W} y2={H-g*H} stroke="#1e3a5f" strokeWidth="0.5" />
         ))}
-        {/* Threshold */}
+      
         {thY && <line x1={0} y1={thY} x2={W} y2={thY} stroke={color} strokeWidth="0.8" strokeDasharray="4,3" opacity="0.6" />}
-        {/* Line */}
+     
         {pts && <polyline points={pts} fill="none" stroke={color} strokeWidth="1.5" />}
-        {/* Latest dot */}
+      
         {data.length > 0 && (
           <circle cx={(data.length-1)/(HIST_LEN-1)*W} cy={H-data[data.length-1]*H} r="2.5" fill={color} />
         )}
